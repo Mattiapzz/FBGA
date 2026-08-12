@@ -35,6 +35,12 @@ namespace fb::utils
   using integer = int;             //!< Integer number type
   using size_type = std::size_t;   //!< Size type
 
+  // Identity overload so generic code can call unqualified `val(x)` regardless of
+  // whether x is a plain `real` or an AD scalar type (e.g. autodiff::var/dual) --
+  // ADL finds autodiff::val(...) for the latter, this overload handles the former.
+  // See solvers/brent_dekker.hh.
+  inline real val(real x) { return x; }
+
   /*\
    |    ____                _              _
    |   / ___|___  _ __  ___| |_ __ _ _ __ | |_ ___

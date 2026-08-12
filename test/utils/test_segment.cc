@@ -9,7 +9,7 @@ using Catch::Approx;
 
 TEST_CASE("Segment default-constructs as UNKNOWN", "[utils][Segment]")
 {
-  Segment seg;
+  Segment<real> seg;
   CHECK(seg.type() == SegmentType::UNKNOWN);
   CHECK(seg.L() == Approx(0.0));
 }
@@ -20,7 +20,7 @@ TEST_CASE("Segment kinematics follow constant-acceleration equations", "[utils][
   const real v0 = 5.0;
   const real a = 1.0;
 
-  Segment seg(L, v0, /*k0=*/0.1, /*k1=*/0.2);
+  Segment<real> seg(L, v0, /*k0=*/0.1, /*k1=*/0.2);
   seg.set_a(a);
   seg.set_type(SegmentType::FORWARD);
 
@@ -36,7 +36,7 @@ TEST_CASE("Segment kinematics follow constant-acceleration equations", "[utils][
 
 TEST_CASE("Segment curvature interpolates linearly between k0 and k1", "[utils][Segment]")
 {
-  Segment seg(/*L=*/10.0, /*v0=*/5.0, /*k0=*/0.1, /*k1=*/0.3);
+  Segment<real> seg(/*L=*/10.0, /*v0=*/5.0, /*k0=*/0.1, /*k1=*/0.3);
 
   CHECK(seg.K(0.0) == Approx(0.1));
   CHECK(seg.K(10.0) == Approx(0.3));
@@ -45,7 +45,7 @@ TEST_CASE("Segment curvature interpolates linearly between k0 and k1", "[utils][
 
 TEST_CASE("Segment lateral acceleration is curvature times V^2", "[utils][Segment]")
 {
-  Segment seg(/*L=*/10.0, /*v0=*/5.0, /*k0=*/0.1, /*k1=*/0.1);
+  Segment<real> seg(/*L=*/10.0, /*v0=*/5.0, /*k0=*/0.1, /*k1=*/0.1);
   seg.set_a(0.0); // constant speed -> V(s) == v0 everywhere
 
   CHECK(seg.AY(0.0) == Approx(0.1 * 5.0 * 5.0));
@@ -54,7 +54,7 @@ TEST_CASE("Segment lateral acceleration is curvature times V^2", "[utils][Segmen
 
 TEST_CASE("Segment::set_times derives T0/T1 from the segment's own duration", "[utils][Segment]")
 {
-  Segment seg(/*L=*/10.0, /*v0=*/5.0, /*k0=*/0.0, /*k1=*/0.0);
+  Segment<real> seg(/*L=*/10.0, /*v0=*/5.0, /*k0=*/0.0, /*k1=*/0.0);
   seg.set_a(1.0);
 
   const real T0 = 100.0;
@@ -62,5 +62,5 @@ TEST_CASE("Segment::set_times derives T0/T1 from the segment's own duration", "[
 
   CHECK(seg.getT0() == Approx(T0));
   CHECK(seg.getT1() == Approx(T0 + seg.getT()));
-  CHECK(seg.getT() == Approx(seg.T()));
+  CHECK(seg.getT() == Approx(seg.T_()));
 }

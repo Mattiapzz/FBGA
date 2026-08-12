@@ -28,6 +28,7 @@ latex
 build/
 buildX/
 compile_commands.json
+build_*/
 
 profileRerun.json
 

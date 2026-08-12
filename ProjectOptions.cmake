@@ -8,6 +8,7 @@ option(FBGA_BUILD_TESTS "Build Catch2 unit tests" ON)
 option(FBGA_BUILD_EXAMPLES "Build usage examples" ON)
 option(FBGA_BUILD_PYTHON "Build pybind11 module" ON)
 option(FBGA_BUILD_3D "Build the fbga3d module (ported from FBGA_3D)" OFF)
+option(FBGA_ENABLE_AUTODIFF "Enable autodiff-based gradients (dT/dS, dT/dK) for fbga" OFF)
 option(FBGA_WARNINGS_AS_ERRORS "Treat compiler warnings as errors" OFF)
 
 # The static libs (utils/solvers/fbga/fbga3d) get linked into the fbga_py shared module;

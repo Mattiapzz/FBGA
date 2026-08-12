@@ -44,6 +44,21 @@ if(FBGA_BUILD_3D OR FBGA_BUILD_PYTHON)
   target_include_directories(libnpy INTERFACE ${libnpy_SOURCE_DIR}/include)
 endif()
 
+# autodiff - header-only reverse-mode AD, needed by fbga's gradient path (dT/dS, dT/dK)
+# when FBGA_ENABLE_AUTODIFF is ON.
+if(FBGA_ENABLE_AUTODIFF)
+  FetchContent_Declare(
+    autodiff
+    GIT_REPOSITORY https://github.com/autodiff/autodiff.git
+    GIT_TAG v1.1.2
+  )
+  set(AUTODIFF_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+  set(AUTODIFF_BUILD_PYTHON OFF CACHE BOOL "" FORCE)
+  set(AUTODIFF_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+  set(AUTODIFF_BUILD_DOCS OFF CACHE BOOL "" FORCE)
+  FetchContent_MakeAvailable(autodiff)
+endif()
+
 # pybind11 - needed by src/python when FBGA_BUILD_PYTHON is ON. find_package first
 # (scikit-build-core sets pybind11_DIR via its pybind11 build dependency), FetchContent
 # fallback for a plain CMake configure.

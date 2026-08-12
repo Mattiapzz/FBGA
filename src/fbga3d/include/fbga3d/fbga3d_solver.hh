@@ -240,7 +240,7 @@ public:
 
 private:
   GggvModel gggv;
-  BrentDekker BD;
+  BrentDekker<real> BD;
   SolverParams solver_p;
   std::vector<NodeStruct3D> Nodes;
   std::vector<CellStruct3D> Cells;

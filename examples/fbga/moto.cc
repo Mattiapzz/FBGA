@@ -280,7 +280,7 @@ int main(int argc, char *argv[])
 
   // create object
 
-  Fb2d fwbw(GG_shape1, GG_shape2, gg_range);
+  Fb2d<real> fwbw(GG_shape1, GG_shape2, gg_range);
 
   // create the vector for the solution
 

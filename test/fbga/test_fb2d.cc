@@ -28,21 +28,21 @@ namespace
     [[nodiscard]] real lower(real ay, real v) const { return -upper(ay, v); }
   };
 
-  Fb2d make_straight_track_solver(const FrictionCircle &fc)
+  Fb2d<real> make_straight_track_solver(const FrictionCircle &fc)
   {
     auto upper = [fc](real ay, real v) -> real { return fc.upper(ay, v); };
     auto lower = [fc](real ay, real v) -> real { return fc.lower(ay, v); };
     auto range_min = [fc](real /*v*/) -> real { return -fc.mu_y * fc.g; };
     auto range_max = [fc](real /*v*/) -> real { return fc.mu_y * fc.g; };
 
-    return Fb2d(upper, lower, GgRangeMaxMin{range_min, range_max});
+    return Fb2d<real>(upper, lower, GgRangeMaxMin{range_min, range_max});
   }
 }
 
 TEST_CASE("Fb2d accelerates at the constant friction-circle limit on a straight track", "[fbga][Fb2d]")
 {
   const FrictionCircle fc;
-  Fb2d solver = make_straight_track_solver(fc);
+  Fb2d<real> solver = make_straight_track_solver(fc);
 
   const std::vector<real> SS = {0.0, 10.0, 20.0, 30.0, 40.0};
   const std::vector<real> KK = {0.0, 0.0, 0.0, 0.0, 0.0}; // straight: zero curvature everywhere
@@ -73,7 +73,7 @@ TEST_CASE("Fb2d accelerates at the constant friction-circle limit on a straight 
 TEST_CASE("Fb2d::is_in_range reports whether a point is within the g-g envelope", "[fbga][Fb2d]")
 {
   const FrictionCircle fc;
-  Fb2d solver = make_straight_track_solver(fc);
+  Fb2d<real> solver = make_straight_track_solver(fc);
 
   // Inside the friction circle at v = 20: ax = 0, ay = 0 is trivially within bounds.
   CHECK(solver.is_in_range(0.0, 0.0, 20.0));

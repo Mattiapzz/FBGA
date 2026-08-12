@@ -70,7 +70,7 @@ int main() {
   GgRangeMaxMin gg_range = {gg_range_min, gg_range_max};
 
   // 4. Create Fb2d object
-  Fb2d fbga(GG_shape1, GG_shape2, gg_range);
+  Fb2d<real> fbga(GG_shape1, GG_shape2, gg_range);
 
   // 5. Compute optimal velocity profile
   real total_time = fbga.compute(SS_eval_vec, KK_eval_vec, v_initial);

@@ -8,53 +8,6 @@
 
 namespace fb::utils
 {
-  real piramid(const real x, const real y)
-  {
-    //        piramid function
-    //        + + + + + + +
-    //        +   _____   +
-    //        +  | --- |  +
-    //        +  | - - |  +
-    //        +  | --- |  +
-    //        +  |_____|  +
-    //        + + + + + + +
-    return std::max({x - 1.0, -1.0 - x, y - 1.0, -1.0 - y});
-  }
-
-  real clip(const real x, const real a, const real b)
-  {
-    //        Clip function
-    //      (return)  ^    .
-    //                |   . (b)
-    //                |  _____
-    //                | /
-    //         _______ /_________> (x)
-    //                /|
-    //         _____/ |
-    //         (a) .  |
-    //            .
-    return std::min(std::max(x, a), b);
-  }
-
-
-  real square_conversion(const real a, const real amin, const real amax)
-  {
-      constexpr real eps = 1e-6;
-      constexpr real max_output = 10.0; // or 1.0, 5.0 — adjust based on how extreme values you tolerate
-
-    const real norm = 2.0 * (a - amin) / std::max(amax - amin, eps) - 1.0;
-
-      return std::clamp(norm, -max_output, max_output);;
-  }
-
-  real signed_distance(const real ax, const real axmin, const real axmax, const real ay, const real aymin, const real aymax)
-  {
-    return piramid(
-      square_conversion(ax, axmin, axmax),
-      square_conversion(ay, aymin, aymax));
-  }
-
-
   #define STD_NUM_DIFF true
 
   void

@@ -9,7 +9,7 @@ using Catch::Approx;
 
 TEST_CASE("BrentDekker solves a simple linear function", "[solvers][BrentDekker]")
 {
-  BrentDekker solver(1e-12, 100);
+  BrentDekker<real> solver(1e-12, 100);
   real x0 = 0.0;
 
   const bool ok = solver.solve([](real x) { return x - 3.0; }, 0.0, 10.0, x0);
@@ -20,7 +20,7 @@ TEST_CASE("BrentDekker solves a simple linear function", "[solvers][BrentDekker]
 
 TEST_CASE("BrentDekker solves a quadratic function", "[solvers][BrentDekker]")
 {
-  BrentDekker solver(1e-12, 100);
+  BrentDekker<real> solver(1e-12, 100);
   real x0 = 0.0;
 
   const bool ok = solver.solve([](real x) { return x * x - 2.0; }, 0.0, 2.0, x0);
@@ -31,7 +31,7 @@ TEST_CASE("BrentDekker solves a quadratic function", "[solvers][BrentDekker]")
 
 TEST_CASE("BrentDekker solves a transcendental function (Dottie number)", "[solvers][BrentDekker]")
 {
-  BrentDekker solver(1e-12, 200);
+  BrentDekker<real> solver(1e-12, 200);
   real x0 = 0.0;
 
   const bool ok = solver.solve([](real x) { return std::cos(x) - x; }, 0.0, 1.0, x0);
@@ -42,7 +42,7 @@ TEST_CASE("BrentDekker solves a transcendental function (Dottie number)", "[solv
 
 TEST_CASE("BrentDekker returns the root immediately if it sits at a border", "[solvers][BrentDekker]")
 {
-  BrentDekker solver(1e-12, 100);
+  BrentDekker<real> solver(1e-12, 100);
   real x0 = 0.0;
 
   const bool ok = solver.solve([](real x) { return x; }, 0.0, 1.0, x0);
@@ -53,7 +53,7 @@ TEST_CASE("BrentDekker returns the root immediately if it sits at a border", "[s
 
 TEST_CASE("BrentDekker reports failure when the root is not bracketed", "[solvers][BrentDekker]")
 {
-  BrentDekker solver(1e-12, 100);
+  BrentDekker<real> solver(1e-12, 100);
   real x0 = 0.0;
 
   // x^2 + 1 has no real root, so f(a) and f(b) share the same sign everywhere.

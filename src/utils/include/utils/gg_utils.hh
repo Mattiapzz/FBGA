@@ -2,6 +2,7 @@
 
 #include <utils/types.hh>
 
+#include <algorithm>
 #include <vector>
 #include <string>
 
@@ -22,13 +23,43 @@ namespace fb::utils
     UNKNOWN = 0
   };
 
-  real clip(real x, real a, real b);
+  // Templated on T (not just `real`) so these can also run with an AD scalar type
+  // (e.g. autodiff::var) when FBGA_ENABLE_AUTODIFF is ON -- see fbga/fb2d.hh.
+  template <class T>
+  T clip(const T &x, const T &a, const T &b)
+  {
+    return std::min(std::max(x, a), b);
+  }
 
-  real piramid(real x, real y);
+  template <class T>
+  T piramid(const T &x, const T &y)
+  {
+    // Name each term (collapse to T) before the std::max({...}) comparison -- comparing
+    // raw, un-collapsed expression-template results directly (as the four terms would be
+    // if left inline) resolves to pointer-identity comparison for an AD scalar type whose
+    // arithmetic operators return a lazy expression-node handle (e.g. autodiff::var's
+    // ExprPtr, itself a std::shared_ptr) instead of the value comparison. See BrentDekker.
+    const T x_hi = x - T(1.0);
+    const T x_lo = T(-1.0) - x;
+    const T y_hi = y - T(1.0);
+    const T y_lo = T(-1.0) - y;
+    return std::max({x_hi, x_lo, y_hi, y_lo});
+  }
 
-  real square_conversion(real a, real amin, real amax);
+  template <class T>
+  T square_conversion(const T &a, const T &amin, const T &amax)
+  {
+    const T eps = T(1e-6);
+    const T max_output = T(10.0);
+    const T norm = T(2.0) * (a - amin) / std::max(T(amax - amin), eps) - T(1.0);
+    return std::clamp(norm, T(-max_output), max_output);
+  }
 
-  real signed_distance(real ax, real axmin, real axmax, real ay, real aymin, real aymax);
+  template <class T>
+  T signed_distance(const T &ax, const T &axmin, const T &axmax, const T &ay, const T &aymin, const T &aymax)
+  {
+    return piramid(square_conversion(ax, axmin, axmax), square_conversion(ay, aymin, aymax));
+  }
 
 class LinearInterpolator {
 public:
